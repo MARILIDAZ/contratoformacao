@@ -387,7 +387,8 @@
     const UFCD_GESTAO_AGRICOLA = { codigo: "UFCD 2889", nome: "Gestão da empresa agrícola", horas: 50 };
     const UC_SST_AGRICOLA = { codigo: "UC 05213", nome: "Implementar as normas de segurança e saúde no trabalho agrícola", horas: 25 };
     const UC_ALIMENTACAO_ANIMAL = { codigo: "UC 05208", nome: "Preparar, executar e monitorizar a alimentação animal", horas: 50 };
-    const UFCD_CORRECAO_SOLO = { codigo: "UFCD 2859", nome: "Processos e métodos de correção/fertilização do solo", horas: 25 };
+    const UC_CORRECAO_SOLO = { codigo: "UC 05284", nome: "Executar operações de correção e fertilização do solo", horas: 25 };
+    const UC_GESTAO_OPERACIONAL = { codigo: "UC 05200", nome: "Colaborar na gestão operacional da empresa agropecuária", horas: 50 };
     const UC_FRUTOS_VERMELHOS = { codigo: "UC 05370", nome: "Realizar e monitorizar a cultura de frutos vermelhos", horas: 25 };
     const AREA_AGRICOLA = "621 – Produção Agrícola e Animal";
 
@@ -486,7 +487,7 @@
         horas: 150,
         area: AREA_AGRICOLA,
         prazoConclusao: "12 meses contínuos",
-        unidades: [UC_SUSTENTABILIDADE, UC_FERTILIZACAO, UFCD_GESTAO_AGRICOLA]
+        unidades: [UC_SUSTENTABILIDADE, UC_GESTAO_OPERACIONAL, UC_SST_AGRICOLA, UC_CORRECAO_SOLO]
       },
       {
         id: "jovens-agricultores-pack-agricultura-animal",
@@ -494,7 +495,7 @@
         horas: 150,
         area: AREA_AGRICOLA,
         prazoConclusao: "12 meses contínuos",
-        unidades: [UC_SUSTENTABILIDADE, UC_SST_AGRICOLA, UC_ALIMENTACAO_ANIMAL, UFCD_CORRECAO_SOLO]
+        unidades: [UC_SUSTENTABILIDADE, UC_SST_AGRICOLA, UC_ALIMENTACAO_ANIMAL, UC_CORRECAO_SOLO]
       },
       {
         id: "jovens-agricultores-pack-agricultura-segura",
@@ -502,7 +503,7 @@
         horas: 150,
         area: AREA_AGRICOLA,
         prazoConclusao: "12 meses contínuos",
-        unidades: [UC_SUSTENTABILIDADE, UC_FERTILIZACAO, UC_SST_AGRICOLA, UFCD_CORRECAO_SOLO]
+        unidades: [UC_SUSTENTABILIDADE, UC_FERTILIZACAO, UC_SST_AGRICOLA, UC_CORRECAO_SOLO]
       },
       {
         id: "jovens-agricultores-pack-frutos",
@@ -518,7 +519,7 @@
         horas: 150,
         area: AREA_AGRICOLA,
         prazoConclusao: "12 meses contínuos",
-        unidades: [UC_SUSTENTABILIDADE, UFCD_GESTAO_AGRICOLA, UC_FERTILIZACAO]
+        unidades: [UC_SUSTENTABILIDADE, UC_GESTAO_OPERACIONAL, UC_FERTILIZACAO]
       }
     ].map((course) => ({
       ...course,
@@ -654,8 +655,8 @@
 
       return `
         <div class="contract-header">
-          <img class="brand-logo" src="assets/logotipo-indice-maximo.png" alt="Índice Máximo">
-          <img class="cert-logo" src="assets/entidade-formadora-certificada.jpg" alt="Entidade Formadora Certificada DGERT">
+          <img class="brand-logo" src="logotipo-indice-maximo.png" alt="Índice Máximo">
+          <img class="cert-logo" src="entidade-formadora-certificada.jpg" alt="Entidade Formadora Certificada DGERT">
         </div>
 
         <h2 class="contract-title">Contrato de Formação</h2>
