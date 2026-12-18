@@ -195,12 +195,12 @@
     }
 
     .brand-logo {
-      width: 132px;
+      width: 85px;
       height: auto;
     }
 
     .cert-logo {
-      width: 220px;
+      width: 130px;
       height: auto;
     }
 
@@ -766,19 +766,26 @@
       preview.innerHTML = latestContractHtml;
     }
 
-    function imageToDataUrl(img) {
+    // Largura (px) das imagens no documento Word; o Word ignora o CSS de classes nas imagens,
+    // por isso a largura e a altura são escritas como atributos e a imagem é reduzida.
+    const EXPORT_IMG_WIDTH = { "brand-logo": 85, "cert-logo": 130 };
+
+    function imageToDataUrl(img, targetWidth) {
       return new Promise((resolve) => {
         if (!img.complete || !img.naturalWidth) {
           resolve(img.src);
           return;
         }
 
+        const scale = Math.min(1, (targetWidth * 2) / img.naturalWidth);
         const canvas = document.createElement("canvas");
-        canvas.width = img.naturalWidth;
-        canvas.height = img.naturalHeight;
+        canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+        canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
         const context = canvas.getContext("2d");
-        context.drawImage(img, 0, 0);
-        resolve(canvas.toDataURL("image/png"));
+        context.fillStyle = "#fff";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", 0.85));
       });
     }
 
@@ -789,7 +796,16 @@
       const exportImages = wrapper.querySelectorAll("img");
 
       for (let index = 0; index < exportImages.length; index += 1) {
-        exportImages[index].src = await imageToDataUrl(sourceImages[index]);
+        const exportImg = exportImages[index];
+        const source = sourceImages[index];
+        const cls = Object.keys(EXPORT_IMG_WIDTH).find((c) => exportImg.classList.contains(c));
+        const width = cls ? EXPORT_IMG_WIDTH[cls] : 150;
+        const height = source && source.naturalWidth ? Math.round(width * source.naturalHeight / source.naturalWidth) : null;
+        exportImg.src = await imageToDataUrl(source, width);
+        exportImg.setAttribute("width", String(width));
+        if (height) exportImg.setAttribute("height", String(height));
+        exportImg.style.width = width + "px";
+        if (height) exportImg.style.height = height + "px";
       }
 
       return wrapper.innerHTML;
@@ -814,8 +830,8 @@
               h3 { font-size: 11pt; text-transform: uppercase; margin-top: 18px; }
               p { text-align: justify; }
               .contract-header { text-align: right; border-bottom: 1px solid #d8d8d8; padding-bottom: 12px; margin-bottom: 20px; }
-              .brand-logo { width: 115px; height: auto; vertical-align: middle; margin-left: 12px; }
-              .cert-logo { width: 190px; height: auto; vertical-align: middle; margin-left: 12px; }
+              .brand-logo { width: 85px; height: auto; vertical-align: middle; margin-left: 12px; }
+              .cert-logo { width: 130px; height: auto; vertical-align: middle; margin-left: 12px; }
               .signatures { display: table; width: 100%; margin-top: 64px; }
               .signature-line { display: table-cell; width: 50%; border-top: 1px solid #222; padding-top: 8px; text-align: center; }
             </style>
